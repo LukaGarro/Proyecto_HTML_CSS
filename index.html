@@ -2,44 +2,68 @@
 <html lang="es">
     <head>
         <title>Mi Pagina Web Personal </title>
+        <!-- Vinculación del archivo CSS externo (Requisito Mínimo) -->
+        <link rel="stylesheet" href="styles.css">
     </head>
     <body>
-        <h1>Bienvenido a mi espacio personal</h1>
-        <h2>Sobre mí</h2>
-        <p>Hola, me llamo Luka Garro; soy estudiante en la UTN-FRM de la carrera Ing. en Sitemas de Informacion; ademas de estar realzando una capacitacion para desarrollador FullStak Junior.</p>
+        <main class="container">
+            <!-- Encabezado principal -->
+            <header class="main-header">
+                <h1>Bienvenido a mi espacio personal</h1>
+            </header>
 
-        <img src="Imagenes\imagen1.jpeg" alt="Foto Mia" width="320" height="350"> <hr>
+            <!-- Sección Sobre mí (Flexbox aplicado aquí para alinear texto e imagen) -->
+            <section class="profile-section">
+                <div class="profile-text">
+                    <h2>Sobre mí</h2>
 
-        <h2>Mis Habildades</h2>
-        <ul>
-            <li>Programación en Java(Orientado a Objetos) a nivel intermedio </li>
-            <li>Diseño y modelado de bases de datos relacionales</li>
-            <li>Analisis de Sistemas</li>
-            <li>Capacidad de organización y trabajo en equipo para proyectos</li>
-            <li>Pensamiento analítico y facilidad para la resolución de problemas complejos</li>
-        </ul> <hr>
+                    <p>Hola, me llamo Luka Garro; soy estudiante en la UTN-FRM de la carrera Ing. en Sitemas de Informacion; ademas de estar realzando una capacitacion para desarrollador FullStak Junior.</p>
+                </div>
+                <div class="profile-image">
+                    <!-- Imagen adaptable -->
+                    <img src="Imagenes\imagen1.jpeg" alt="Foto Mia">
+                </div>
+            </section>
 
-        <h2>Contacto</h2>
-        <form action="#">
-            <div>
-                <label for="nombre"><strong>Nombre:</strong></label>
-                <input type="text" id="nombre" placeholder="Apellido y Nombre" required>
-            </div>
-            <br>
-            <div>
-                <label for="email"><strong>Correo Electronico:</strong></label>
-                <input type="text" id="email" required>
-            </div>
-            <br>
-            <div>
-                <label for="mensaje"><strong>Mensaje:</strong></label><br>
-                <textarea name="mensaje" id="mensaje" rows="4" cols="30" placeholder="Escribe tu mensaje aqui..." required> </textarea>
-            </div>
-            <br>
-            <div>
-                <button type="submit">ENVIAR</button>
-            </div>
+            <!-- Sección de intereses (Organizada en tarjetas usando Flexbox) -->
+            <section class="interests-section">
+                <h2>Mis Intereses y Habilidades</h2>
+                
+                <ul class="interests-list">
+                    <li>Programación en Java(Orientado a Objetos) a nivel intermedio </li>
+                    <li>Diseño y modelado de bases de datos relacionales</li>
+                    <li>Analisis de Sistemas</li>
+                    <li>Capacidad de organización y trabajo en equipo para proyectos</li>
+                    <li>Pensamiento analítico y facilidad para la resolución de problemas complejos</li>
+                </ul>
+            </section>
 
-        </form>
+            <!-- Sección de contacto -->
+            <section class="contact-section">
+                <h2>Contacto</h2>
+
+                <form action="#" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico:</label>
+                        <input type="email" id="email" name="email" placeholder="nombre@correo.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje:</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Enviar mensaje</button>
+                </form>
+            </section>
+
+        </main>
+
     </body>
+
 </html>

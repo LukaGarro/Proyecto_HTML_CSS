@@ -1,0 +1,152 @@
+/*  1. TIPOGRAFÍA Y CONFIGURACIÓN GENERAL (Colores, Margen y Padding global)*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía limpia */
+    background-color: #f4f7f6;
+    color: #333333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto; /* Centrado del diseño general */
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilos de Títulos */
+h1 {
+    color: #1a365d;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #2b6cb0;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 5px;
+}
+
+/* Estilos de Párrafos */
+p {
+    margin-bottom: 15px;
+    color: #4a5568;
+    text-align: justify;
+}
+
+/*  2. APLICACIÓN DE FLEXBOX (Organización y maquetado de secciones)*/
+
+/* Flexbox en la sección de Perfil (Alinea Texto e Imagen lado a lado) */
+.profile-section {
+    display: flex;  /* Activa el organizador inteligente */
+    align-items: center; /* Centra la foto y el texto verticalmente para que queden parejos */
+    gap: 30px; /* Margen/espacio entre elementos en Flexbox */
+    margin-bottom: 40px; 
+}
+
+.profile-text {
+    flex: 2; /* Toma el doble de espacio que la imagen */
+}
+
+.profile-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-image img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* Foto en formato circular */
+    object-fit: cover;
+    border: 3px solid #2b6cb0;
+}
+
+/* Flexbox en la Lista de Intereses (Formato de tarjetas dinámicas) */
+.interests-list {
+    display: flex;
+    flex-wrap: wrap; /* Permite que bajen si no entran */
+    gap: 15px;
+    list-style: none; /* Quita los puntitos por defecto */
+    margin-bottom: 40px;
+}
+
+.interests-list li {
+    flex: 1 1 calc(50% - 15px); /* Ocupan el 50% del ancho cada una en pantallas grandes */
+    background-color: #ebf8ff;
+    color: #2c5282;
+    padding: 15px;
+    border-radius: 6px;
+    border-left: 4px solid #2b6cb0;
+    font-weight: 500;
+}
+
+/* Estilos del Formulario de Contacto */
+.contact-form {
+    display: flex;
+    flex-direction: column; /* Elementos uno abajo del otro usando Flexbox */
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.form-group input, 
+.form-group textarea {
+    padding: 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+.btn-submit {
+    padding: 12px;
+    background-color: #2b6cb0;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #1a365d;
+}
+
+/*  3. DISEÑO RESPONSIVE (Adaptación a pantallas pequeñas / Móviles) */
+@media (max-width: 768px) {
+    /* En móviles, el perfil pasa de estar de lado a lado a estar vertical */
+    .profile-section {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    p {
+        text-align: center;
+    }
+
+    /* Las tarjetas de intereses pasan a ocupar el 100% de ancho del dispositivo */
+    .interests-list li {
+        flex: 1 1 100%;
+    }
+}
